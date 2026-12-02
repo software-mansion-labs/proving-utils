@@ -7,7 +7,7 @@ use cairo_lang_casm::hints::Hint;
 use cairo_lang_runner::Arg;
 use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
 use cairo_vm::air_public_input::{MemorySegmentAddresses, PublicMemoryEntry};
-use cairo_vm::cairo_run::CairoRunConfig;
+use cairo_vm::cairo_run::Cairo0RunConfig;
 use cairo_vm::serde::deserialize_program::Identifier;
 use cairo_vm::types::errors::program_errors::ProgramError;
 use cairo_vm::types::layout::CairoLayoutParams;
@@ -490,14 +490,14 @@ pub enum RunMode {
 }
 
 impl RunMode {
-    pub fn create_config(self) -> CairoRunConfig<'static> {
+    pub fn create_config(self) -> Cairo0RunConfig<'static> {
         match self {
             RunMode::Proof {
                 layout,
                 dynamic_layout_params,
                 disable_trace_padding,
                 relocate_mem,
-            } => CairoRunConfig {
+            } => Cairo0RunConfig {
                 entrypoint: "main",
                 trace_enabled: true,
                 relocate_mem,
@@ -509,11 +509,12 @@ impl RunMode {
                 disable_trace_padding,
                 allow_missing_builtins: None,
                 dynamic_layout_params,
+                max_traceback_entries: cairo_vm::vm::vm_core::DEFAULT_MAX_TRACEBACK_ENTRIES,
             },
             RunMode::Validation {
                 layout,
                 allow_missing_builtins,
-            } => CairoRunConfig {
+            } => Cairo0RunConfig {
                 entrypoint: "main",
                 trace_enabled: false,
                 relocate_mem: false,
@@ -525,6 +526,7 @@ impl RunMode {
                 disable_trace_padding: false,
                 allow_missing_builtins: Some(allow_missing_builtins),
                 dynamic_layout_params: None,
+                max_traceback_entries: cairo_vm::vm::vm_core::DEFAULT_MAX_TRACEBACK_ENTRIES,
             },
         }
     }

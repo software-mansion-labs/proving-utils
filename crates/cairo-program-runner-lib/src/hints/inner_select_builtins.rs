@@ -82,7 +82,7 @@ mod tests {
     #[case::no_builtins(Felt::ZERO, true)]
     #[case::no_builtins_and_no_match(Felt::ZERO, false)]
     fn test_select_builtin(#[case] n_builtins: Felt, #[case] should_select_builtin: bool) {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
 
         let builtin_value = 10;
         let expected_value = if should_select_builtin {

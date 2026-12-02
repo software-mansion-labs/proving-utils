@@ -30,8 +30,6 @@ privacy-circuit-verify.workspace = true
 
 # cairo-vm
 cairo-vm = { workspace = true, features = [
-    "extensive_hints",
-    "mod_builtin",
     "clap",
 ] }
 

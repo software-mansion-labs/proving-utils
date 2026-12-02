@@ -533,7 +533,7 @@ mod tests {
         // the VM has a new output segment and the output builtin state is updated correctly.
         // The VM should have an output builtin with a new segment for the bootloader output,
         // and it should be accessible from the program IDs.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.set_fp(1);
 
@@ -583,7 +583,7 @@ mod tests {
     fn test_prepare_simple_bootloader_output_segment_missing_input() {
         // Tests that prepare_simple_bootloader_output_segment fails when the bootloader input
         // variable is not set in the execution scopes.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
         let ids_data = HashMap::<String, HintReference>::new();
         let ap_tracking = ApTracking::default();
@@ -629,7 +629,7 @@ mod tests {
     fn test_restore_bootloader_output() {
         // Tests that restore_bootloader_output correctly restores the output builtin state
         // from the execution scopes.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         // The VM must have an existing output segment
         let output_segment = vm.add_memory_segment();
         let mut output_builtin_runner = OutputBuiltinRunner::new(true);
@@ -675,7 +675,7 @@ mod tests {
 
         let config = bootloader_input.bootloader_config.clone();
 
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.segments.add();
         vm.set_fp(2);
@@ -774,7 +774,7 @@ mod tests {
         // Tests that gen_arg correctly generates a segment with the provided arguments.
         // It should create a new segment and store the arguments in it.
         // Tests both simple and nested arguments.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
 
         let nested_args: Vec<Box<dyn Any>> = vec![
             Box::new(MaybeRelocatable::from(128)),
@@ -820,7 +820,7 @@ mod tests {
         // Tests that enter_packed_output_scope correctly enters a new scope with the packed output
         // and updates the execution scopes accordingly.
         // The entered scope should contain the packed_outputs.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
 
         // Set n_subtasks to 2
         vm.set_fp(1);
@@ -862,7 +862,7 @@ mod tests {
     fn test_is_plain_packed_output() {
         // Tests that is_plain_packed_output correctly checks if the packed output is plain
         // and stores the result in the VM memory at the current AP.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.segments.add();
 
@@ -899,7 +899,7 @@ mod tests {
     fn test_save_output_pointer() {
         // Tests that save_output_pointer correctly saves the output pointer in the execution
         // scopes.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.segments.add();
         let _ = vm.segments.load_data(
@@ -952,7 +952,7 @@ mod tests {
             packed_outputs: packed_outputs.clone(),
         };
 
-        let mut vm: VirtualMachine = VirtualMachine::new(false, false);
+        let mut vm: VirtualMachine = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
 
         exec_scopes.insert_box("bootloader_input", Box::new(bootloader_input.clone()));
@@ -987,7 +987,7 @@ mod tests {
         // based on the packed outputs and fact topologies, and configures the output builtin state
         // accordingly. It should update the output_start and the output builtin state with the
         // computed fact topologies.
-        let mut vm: VirtualMachine = VirtualMachine::new(false, false);
+        let mut vm: VirtualMachine = VirtualMachine::new(&Default::default());
         let mut output_builtin = OutputBuiltinRunner::new(true);
         output_builtin.initialize_segments(&mut vm.segments);
         vm.builtin_runners
@@ -1039,7 +1039,7 @@ mod tests {
     fn test_set_packed_output_to_subtasks() {
         // Tests that set_packed_output_to_subtasks correctly sets the packed outputs to the
         // subtasks from the packed output in the execution scopes.
-        let mut vm: VirtualMachine = VirtualMachine::new(false, false);
+        let mut vm: VirtualMachine = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
 
         let subtasks = vec![
@@ -1074,7 +1074,7 @@ mod tests {
         // Tests that guess_pre_image_of_subtasks_output_hash correctly computes the pre-image of
         // the subtasks output hash and sets the nested_subtasks_output_len and nested_subtasks
         // output in the VM segments.
-        let mut vm: VirtualMachine = VirtualMachine::new(false, false);
+        let mut vm: VirtualMachine = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.segments.add();
         vm.set_fp(2);
@@ -1142,7 +1142,7 @@ mod tests {
     fn test_assert_program_address(#[case] expect_fail: bool) {
         // Tests that assert_program_address correctly checks the program address
         // and returns an error if the program address is incorrect.
-        let mut vm: VirtualMachine = VirtualMachine::new(false, false);
+        let mut vm: VirtualMachine = VirtualMachine::new(&Default::default());
         vm.segments.add();
         vm.segments.add();
         vm.set_fp(2);

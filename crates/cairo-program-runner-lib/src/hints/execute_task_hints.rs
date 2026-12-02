@@ -361,8 +361,10 @@ fn process_program_common_logic(
     program_hints_collection
         .hints_ranges
         .iter()
+        .enumerate()
+        .filter_map(|(pc, hint_range)| hint_range.as_ref().map(|range| (pc, range)))
         .try_for_each(|(pc, hint_range)| {
-            let adjusted_pc = (program_address + pc.offset)?;
+            let adjusted_pc = (program_address + pc)?;
             let start = hint_range.0;
             let end = start + hint_range.1.get();
             let compiled_hints = program_hints_collection.hints[start..end]
@@ -945,7 +947,7 @@ mod tests {
             program_input: None,
         });
 
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
 
         // Allocate space for the pre-execution and return builtin structs (2 x 8 felts).
         // The pre-execution struct starts at (1, 0) and the return struct at (1, 8).
@@ -1017,7 +1019,7 @@ mod tests {
             program_input: None,
         });
 
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.add_memory_segment(); // Segment 0
         vm.add_memory_segment(); // Segment 1
         vm.add_memory_segment(); // Segment 2
@@ -1123,7 +1125,7 @@ mod tests {
         // This test checks that the determine_use_prev_hash hint works correctly.
         // It sets up the VM state to before the hint is called, and checks that
         // the use_prev_hash variable is set correctly after the hint is called in the VM's memory.
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.add_memory_segment();
         vm.add_memory_segment();
         vm.set_fp(1);

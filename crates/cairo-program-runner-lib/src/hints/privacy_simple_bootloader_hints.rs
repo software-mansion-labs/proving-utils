@@ -117,7 +117,7 @@ mod tests {
         let expected_felts: Vec<Felt> =
             vec![Felt::from(10u64), Felt::from(20u64), Felt::from(30u64)];
 
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.add_memory_segment();
         vm.add_memory_segment();
 

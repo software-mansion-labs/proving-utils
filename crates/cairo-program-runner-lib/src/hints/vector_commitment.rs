@@ -55,7 +55,7 @@ mod tests {
     #[case(2)]
     #[case(7)]
     fn test_set_bit_from_index(#[case] index: u64) {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         vm.add_memory_segment();
         vm.add_memory_segment();
         vm.set_fp(2);

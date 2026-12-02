@@ -214,7 +214,10 @@ mod tests {
             BuiltinName::pedersen,
         ];
 
-        let mut vm = VirtualMachine::new(false, true);
+        let mut vm = VirtualMachine::new(&cairo_vm::vm::vm_core::VirtualMachineConfig {
+            disable_trace_padding: true,
+            ..Default::default()
+        });
         let builtin_list_ptr = vm.add_memory_segment();
 
         let builtins_offset = 4;
@@ -272,7 +275,10 @@ mod tests {
     fn test_load_header(fibonacci: Program) -> Result<(), Box<dyn std::error::Error>> {
         let program = fibonacci.get_stripped_program().unwrap();
 
-        let mut vm = VirtualMachine::new(false, true);
+        let mut vm = VirtualMachine::new(&cairo_vm::vm::vm_core::VirtualMachineConfig {
+            disable_trace_padding: true,
+            ..Default::default()
+        });
         let base_address = vm.add_memory_segment();
 
         let builtins_offset = 4;
@@ -309,7 +315,10 @@ mod tests {
     fn test_load_program(fibonacci: Program) {
         let program = fibonacci.get_stripped_program().unwrap();
 
-        let mut vm = VirtualMachine::new(false, true);
+        let mut vm = VirtualMachine::new(&cairo_vm::vm::vm_core::VirtualMachineConfig {
+            disable_trace_padding: true,
+            ..Default::default()
+        });
         let base_address = vm.add_memory_segment();
 
         let builtins_offset = 4;

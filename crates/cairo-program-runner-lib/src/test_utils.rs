@@ -95,7 +95,7 @@ pub fn prepare_vm_for_load_program_loading_test(
     Relocatable, // program_header_ptr
     Rc<Task>,
 ) {
-    let mut vm = VirtualMachine::new(false, false);
+    let mut vm = VirtualMachine::new(&Default::default());
     vm.set_fp(3);
     vm.segments.add();
     vm.segments.add();

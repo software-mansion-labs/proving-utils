@@ -44,11 +44,7 @@ mockall = "0.13.1"
 rstest = "0.21"
 
 # cairo-vm
-cairo-vm = { version = "=3.2.0", features = [
-    "extensive_hints",
-    "mod_builtin",
-    "clap",
-] }
+cairo-vm = { version = "=4.0.0", features = ["clap"] }
 
 # cairo-lang
 cairo-lang-executable = "2.20.0"
@@ -82,3 +78,10 @@ package = { "stwo-cairo-prover" = { opt-level = 1 }, "stwo" = { opt-level = 1 },
 [profile.samply]
 inherits = "release"
 debug = true
+
+[patch.crates-io]
+cairo-lang-executable = { git = "https://github.com/starkware-libs/cairo", rev = "9d1c2e7b820cc1103acd71793b18dc141513ff40" }
+cairo-lang-runner = { git = "https://github.com/starkware-libs/cairo", rev = "9d1c2e7b820cc1103acd71793b18dc141513ff40" }
+cairo-lang-casm = { git = "https://github.com/starkware-libs/cairo", rev = "9d1c2e7b820cc1103acd71793b18dc141513ff40" }
+cairo-lang-execute-utils = { git = "https://github.com/starkware-libs/cairo", rev = "9d1c2e7b820cc1103acd71793b18dc141513ff40" }
+cairo-lang-utils = { git = "https://github.com/starkware-libs/cairo", rev = "9d1c2e7b820cc1103acd71793b18dc141513ff40" }

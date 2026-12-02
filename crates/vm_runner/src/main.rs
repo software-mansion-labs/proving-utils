@@ -85,7 +85,7 @@ fn run() -> Result<ProverInput, Error> {
     let program = get_program(args.program.as_path())?;
     let program_input = get_program_input_from_path(&args.program_input)?;
 
-    let cairo_run_config = cairo_run::CairoRunConfig {
+    let cairo_run_config = cairo_run::Cairo0RunConfig {
         entrypoint: "main",
         trace_enabled: true,
         // we don't need to relocate memory in the VM because we later call the adapter that does
@@ -99,6 +99,7 @@ fn run() -> Result<ProverInput, Error> {
         disable_trace_padding: true,
         allow_missing_builtins: None,
         dynamic_layout_params: None,
+        max_traceback_entries: cairo_vm::vm::vm_core::DEFAULT_MAX_TRACEBACK_ENTRIES,
     };
 
     let cairo_runner = cairo_run_program(&program, program_input, cairo_run_config, None)?;

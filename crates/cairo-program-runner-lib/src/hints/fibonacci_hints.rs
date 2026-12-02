@@ -39,7 +39,10 @@ mod tests {
     fn prepare_vm_for_fibonacci_test(
         fibonacci_input: &FibonacciInput,
     ) -> (VirtualMachine, ExecutionScopes) {
-        let mut vm = VirtualMachine::new(false, true);
+        let mut vm = VirtualMachine::new(&cairo_vm::vm::vm_core::VirtualMachineConfig {
+            disable_trace_padding: true,
+            ..Default::default()
+        });
         vm.segments.add();
         vm.segments.add();
         vm.set_ap(0);

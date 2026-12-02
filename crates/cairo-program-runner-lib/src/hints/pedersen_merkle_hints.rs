@@ -160,7 +160,7 @@ mod tests {
     /// reversed auth_path is correctly set in the execution scopes.
     #[rstest]
     fn test_pedersen_merkle_load_input(pedersen_merkle_input: String) {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
         exec_scopes.insert_value(
             PROGRAM_INPUT,
@@ -231,7 +231,7 @@ mod tests {
     #[case(4)]
     #[case(5)]
     fn test_pedersen_merkle_idx_parity_to_ap(#[case] index: usize) {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         let ids_data = fill_ids_data_for_test(&["index"]);
         let ap_tracking = ApTracking::new();
 
@@ -255,7 +255,7 @@ mod tests {
     /// It verifies that the function returns an error when trying to pop from an empty auth_path.
     #[test]
     fn test_pedersen_merkle_update_empty_auth_path_errors() {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
         let ids_data = fill_ids_data_for_test(&["prev_node_hash", "new_node_hash"]);
         let ap_tracking = ApTracking::new();
@@ -292,7 +292,7 @@ mod tests {
     #[case(true)]
     #[case(false)]
     fn test_pedersen_merkle_update(#[case] is_left_sibling: bool) {
-        let mut vm = VirtualMachine::new(false, false);
+        let mut vm = VirtualMachine::new(&Default::default());
         let mut exec_scopes = ExecutionScopes::new();
         let ids_data = fill_ids_data_for_test(&["prev_node_hash", "new_node_hash"]);
         let ap_tracking = ApTracking::new();
