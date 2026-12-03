@@ -47,11 +47,11 @@ rstest = "0.21"
 cairo-vm = { version = "=4.0.0", features = ["clap"] }
 
 # cairo-lang
-cairo-lang-executable = "2.23.0-rc.0"
-cairo-lang-runner = "2.23.0-rc.0"
-cairo-lang-casm = "2.23.0-rc.0"
-cairo-lang-execute-utils = "2.23.0-rc.0"
-cairo-lang-utils = "2.23.0-rc.0"
+cairo-lang-executable = "2.23.0-rc.1"
+cairo-lang-runner = "2.23.0-rc.1"
+cairo-lang-casm = "2.23.0-rc.1"
+cairo-lang-execute-utils = "2.23.0-rc.1"
+cairo-lang-utils = "2.23.0-rc.1"
 
 # stwo cairo
 cairo-air = "1.2.2"
